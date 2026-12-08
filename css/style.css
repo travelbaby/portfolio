@@ -542,7 +542,8 @@ button {
   height: auto;
   border-radius: 14px;
   display: block;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .pf__body {
@@ -1048,7 +1049,7 @@ button {
   --color-text: #344054;
   --color-muted: #667085;
   --color-accent: #8A7061;
-  --color-accent-pale: rgb(235.11, 230.69, 228.14);
+  --color-accent-pale: #ebe7e4;
   --color-border: rgba(17, 28, 47, 0.12);
   --color-white: #fff;
   --shadow-card: 0 18px 44px rgba(10, 16, 39, 0.12);
@@ -1093,7 +1094,7 @@ button {
 .p-portfolio-works .p-works-heading__lead {
   max-width: 680px;
   margin-inline: auto;
-  color: var(--color-muted);
+  color: var(--color-text);
   font-size: 0.9375rem;
 }
 .p-portfolio-works .p-works-group + .p-works-group {
@@ -1387,34 +1388,34 @@ button {
 }
 @media (min-width: 701px) {
   .p-portfolio-works .p-works-heading__lead,
-  .p-portfolio-works .p-works-group__description,
-  .p-portfolio-works .p-strength__text,
-  .p-portfolio-works .p-division-heading__lead,
-  .p-portfolio-works .p-capability__text,
-  .p-portfolio-works .p-adapt__text {
+.p-portfolio-works .p-works-group__description,
+.p-portfolio-works .p-strength__text,
+.p-portfolio-works .p-division-heading__lead,
+.p-portfolio-works .p-capability__text,
+.p-portfolio-works .p-adapt__text {
     font-size: var(--font-main-size);
   }
   .p-portfolio-works .p-works-group__eyebrow,
-  .p-portfolio-works .p-capability__label,
-  .p-portfolio-works .p-capability__number,
-  .p-portfolio-works .p-adapt__category,
-  .p-portfolio-works .c-tag {
+.p-portfolio-works .p-capability__label,
+.p-portfolio-works .p-capability__number,
+.p-portfolio-works .p-adapt__category,
+.p-portfolio-works .c-tag {
     font-size: 0.875rem;
   }
 }
 @media (max-width: 960px) {
   .p-portfolio-works .p-strength-list,
-  .p-portfolio-works .p-adapt-list,
-  .p-portfolio-works .p-capability-list {
+.p-portfolio-works .p-adapt-list,
+.p-portfolio-works .p-capability-list {
     grid-template-columns: 1fr;
   }
   .p-portfolio-works .p-strength,
-  .p-portfolio-works .p-adapt,
-  .p-portfolio-works .p-capability {
+.p-portfolio-works .p-adapt,
+.p-portfolio-works .p-capability {
     min-height: 0;
   }
   .p-portfolio-works .p-capability__number,
-  .p-portfolio-works .p-adapt__category {
+.p-portfolio-works .p-adapt__category {
     margin-bottom: 14px;
   }
   .p-portfolio-works .p-capability__text {
@@ -1454,5 +1455,4 @@ button {
 .p-portfolio-works .p-division-heading {
   scroll-margin-top: 96px;
 }
-
 /*# sourceMappingURL=style.css.map */
