@@ -1344,7 +1344,9 @@ button {
     .p-work-card__tags li {
         padding: 3px 10px;
         border-radius: 999px;
-        background: #f2ede3;
+        // 元に戻す場合は背景を #f2ede3 に戻し、枠線を削除する。
+        background: #F5EEE8;
+        border: 1px solid #C8B5A7;
         color: #354052;
         font-size: 0.8125rem;
     }
@@ -1353,7 +1355,8 @@ button {
         align-self: start;
         padding: 12px 16px;
         border-radius: 10px;
-        background: #f2ede3;
+        // 元の背景色は #f2ede3。
+        background: #E8DCD2;
     }
 
     @media (max-width: 768px) {
@@ -1457,7 +1460,7 @@ button {
     .p-division-heading__lead {
         max-width: 640px;
         margin: 18px auto 0;
-        color: var(--color-muted);
+        color: var(--color-text);
         font-size: 0.875rem;
     }
 
