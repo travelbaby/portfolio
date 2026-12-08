@@ -1,9 +1,12 @@
+@use "sass:color";
 @use "sass:list";
 
 $main_color: #111C2F;
-$sub_color: #B08A3A;
+// $sub_color: #B08A3A;
+$sub_color: #8A7061;
 $title_color: #0A1027;
-$bg_color: linear-gradient(-137deg, rgba(176, 138, 58, .2) 1%, rgba(255, 255, 255, .12) 50%, rgba(136, 141, 151, .3) 80%);
+// $bg_color: linear-gradient(-137deg, rgba(176, 138, 58, .2) 1%, rgba(255, 255, 255, .12) 50%, rgba(136, 141, 151, .3) 80%);
+$bg_color: linear-gradient(-137deg, #DDD0C3 0%, #F3EBE2 45%, #FFFCF8  100%);
 $font-stack: 'Zen Kaku Gothic New', 'Montserrat';
 $title-margin: 0 auto 32px;
 $title-margin-sp: 0 auto 20px;
@@ -417,9 +420,9 @@ img {
             inset: 0;
             background: linear-gradient(
                 180deg,
-                rgba(176, 138, 58, 0) 0%,
-                rgba(176, 138, 58, 0.12) 35%,
-                rgba(176, 138, 58, 0.2) 100%
+                rgba($sub_color, 0) 0%,
+                rgba($sub_color, 0.12) 35%,
+                rgba($sub_color, 0.2) 100%
             );
             transform: translateX(-100%);
             transition: transform 0.35s ease;
@@ -515,7 +518,7 @@ button {
         left: 8%;
         right: 8%;
         height: 1px;
-        background: rgba(176, 138, 58, 0.6);
+        background: rgba($sub_color, 0.6);
     }
 }
 
@@ -839,7 +842,7 @@ button {
     .page-top.UpMove:hover {
         color: $sub_color;
         background: rgba(255, 255, 255, 0.94);
-        border-color: rgba(176, 138, 58, 0.55);
+        border-color: rgba($sub_color, 0.55);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.95),
             0 12px 28px rgba(10, 16, 39, 0.18);
@@ -1159,8 +1162,8 @@ button {
     --color-main: #111c2f;
     --color-text: #344054;
     --color-muted: #667085;
-    --color-accent: #b08a3a;
-    --color-accent-pale: #f3ecdc;
+    --color-accent: #{$sub_color};
+    --color-accent-pale: #{color.mix($sub_color, #fff, 17%)};
     --color-border: rgba(17, 28, 47, 0.12);
     --color-white: #fff;
     --shadow-card: 0 18px 44px rgba(10, 16, 39, 0.12);
@@ -1399,7 +1402,7 @@ button {
         height: 64px;
         margin: 0 auto 12px;
         place-items: center;
-        border: 1px solid rgba(176, 138, 58, 0.42);
+        border: 1px solid rgba($sub_color, 0.42);
         border-radius: 50%;
         color: var(--color-accent);
         font-family: "Montserrat", "Helvetica Neue", sans-serif;
