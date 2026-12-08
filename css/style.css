@@ -268,6 +268,16 @@ img {
     background: transparent;
   }
 }
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 768px) {
+    body {
+      background: linear-gradient(-137deg, #DDD0C3 0%, #F3EBE2 45%, #FFFCF8 100%) #FFFCF8 center/cover no-repeat scroll;
+    }
+    body::before {
+      content: none;
+    }
+  }
+}
 .hero {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.36));
   -webkit-backdrop-filter: blur(26px) saturate(185%);

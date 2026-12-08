@@ -311,7 +311,17 @@ img {
     }
 }
 
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: $break-point) {
+        body {
+            background: $bg_color #FFFCF8 center / cover no-repeat scroll;
+        }
 
+        body::before {
+            content: none;
+        }
+    }
+}
 .hero {
     @include glass-surface(0 20px 50px rgba(10, 16, 39, 0.22));
     width: var(--hero-width);
