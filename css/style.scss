@@ -106,7 +106,7 @@ img {
         transform: translateX(-50%);
         width: 35px;
         height: 1px;
-        background: $main_color;
+        background: $sub_color;
     }
 
     @media screen and (max-width: $break-point) {
@@ -1203,13 +1203,14 @@ button {
         line-height: 1;
     }
 
-    .p-works-heading__title::after {
+    .p-works-heading__title::after,
+    .p-division-heading__title::after {
         position: absolute;
         bottom: -10px;
         left: 50%;
         width: 35px;
         height: 1px;
-        background: var(--color-main);
+        background: $sub_color;
         content: "";
         transform: translateX(-50%);
     }
@@ -1443,7 +1444,8 @@ button {
     }
 
     .p-division-heading__title {
-        margin-bottom: 8px;
+        position: relative;
+        margin-bottom: 24px;
         font-family: "Montserrat", "Helvetica Neue", sans-serif;
         font-size: 1.875rem;
         font-weight: 500;
