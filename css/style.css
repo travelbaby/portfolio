@@ -781,7 +781,7 @@ button {
   }
 }
 .footer {
-  background-color: #fff;
+  background: linear-gradient(-137deg, #DDD0C3 0%, #F3EBE2 45%, #FFFCF8 100%);
 }
 
 .footer__copy {
