@@ -1,6 +1,3 @@
-/////////////
-//トップへ戻るボタンの表示切り替え
-/////////////
 const pageTop = document.querySelector('.page-top');
 
 if (pageTop) {
@@ -14,9 +11,6 @@ if (pageTop) {
     updatePageTop();
 }
 
-/////////////
-//ハンバーガー
-/////////////
 document.addEventListener("DOMContentLoaded", () => {
     const btn = document.querySelector(".toggle-btn");
     const mask = document.querySelector("#mask");
@@ -76,9 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-/////////////
-// ★ FV：ガラスパネル内のスノードーム風キラキラ（カーソル追従の光は削除）
-/////////////
 const hero = document.querySelector('.hero');
 const setupHeroSparkles = () => {
     const canvas = hero?.querySelector('.hero__sparkles');
@@ -86,7 +77,6 @@ const setupHeroSparkles = () => {
     if (!ctx) return;
 
     const colors = ['#C9A227', '#E7C873', '#8A7061', '#D9B45B', '#B98A5E'];
-    const particleCount = 480; // ★ 粒子の数を2倍に
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
     const random = (min, max) => min + Math.random() * (max - min);
@@ -98,9 +88,23 @@ const setupHeroSparkles = () => {
     let dpr = 0;
     let frameId = null;
     let lastFrame = null;
-    let nextDrawTime = null; // ★ 描画タイミングを制御する
+    let nextDrawTime = null;
     let lastPointer = null;
     let visible = false;
+
+    let lastTouch = null;
+    let mobileImpulseX = 0;
+    let mobileLift = 0;
+    let gravityX = 0;
+    let gravityY = 0.006;
+    let sensorsActive = false;
+    const canInteract = () => visible && !motion.matches && !document.hidden;
+
+    const resetMobileInput = () => {
+        lastTouch = null;
+        mobileImpulseX = 0;
+        mobileLift = 0;
+    };
 
     const draw = () => {
         ctx.clearRect(0, 0, width, height);
@@ -133,26 +137,30 @@ const setupHeroSparkles = () => {
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        // ★ サイズ変更時に一度だけ設定する
         ctx.lineWidth = 1.4;
         ctx.lineCap = 'round';
         lastPointer = null;
+        resetMobileInput();
 
         particles = [];
         if (!width || !height) return;
 
+        const particleCount = clamp(Math.round(width * height / 1050), 72, 480);
         particles = Array.from({ length: particleCount }, (_, i) => {
             const radius = random(1.4, 4);
             const star = i < particleCount * 0.2;
             const edge = radius + (star ? 0.7 : 0);
-            // ★ 粒子の移動範囲を初期化時に計算し、毎フレームの再計算を省く
             const right = Math.max(edge, width - edge);
             const bottom = Math.max(edge, height - edge);
 
+            const floating = Math.random() < 0.65;
+            const homeX = random(width >= 680 && Math.random() < 0.55 ? width * 0.6 : edge, right);
+            const homeY = random(edge, bottom);
+
             return {
-                x: random(edge, right),
-                // タッチ端末は下寄り、視差効果を減らす設定では静止した粒子を表示
-                y: random(!mouse.matches && !motion.matches ? Math.max(edge, height * 0.6) : edge, bottom),
+                floating, homeX, homeY,
+                x: homeX,
+                y: homeY,
                 vx: motion.matches || !mouse.matches ? 0 : random(-0.15, 0.15),
                 vy: 0,
                 radius,
@@ -178,8 +186,6 @@ const setupHeroSparkles = () => {
             return;
         }
 
-        // ★ 粒子数は維持し、マウス操作時は60fps・タッチ端末は30fpsを上限の目安にする
-        // 高リフレッシュレート端末でも不要な描画を減らし、描画間隔のずれは蓄積させない
         const frameInterval = 1000 / (mouse.matches ? 60 : 30);
         if (nextDrawTime !== null && time + 0.5 < nextDrawTime) {
             frameId = requestAnimationFrame(animate);
@@ -188,16 +194,27 @@ const setupHeroSparkles = () => {
         const scheduledTime = nextDrawTime ?? time;
         nextDrawTime = scheduledTime + frameInterval * Math.max(1, Math.floor((time - scheduledTime) / frameInterval) + 1);
 
-        // 60fpsを基準に、高リフレッシュレートでも同じ速さで動かす
         const step = lastFrame === null ? 1 : Math.min((time - lastFrame) / (1000 / 60), 2);
         lastFrame = time;
         const damping = Math.pow(0.985, step);
 
+        const impulseX = mobileImpulseX;
+        const lift = mobileLift;
+        mobileImpulseX = 0;
+        mobileLift = 0;
+
         particles.forEach((p) => {
             p.phase += p.twinkle * step;
             p.sway += 0.018 * step;
-            p.vx = (p.vx + Math.sin(p.sway) * 0.002 * step) * damping;
-            p.vy = (p.vy + 0.006 * step) * damping;
+
+            if (impulseX || lift) {
+                p.vx = clamp(p.vx + impulseX * random(0.5, 1.5) + lift * random(-0.35, 0.35), -5, 5);
+                p.vy = clamp(p.vy - lift * random(0.5, 1.5), -6, 5);
+            }
+            const ax = p.floating ? (p.homeX - p.x) * 0.0005 : 0;
+            const ay = p.floating ? (p.homeY - p.y) * 0.0005 + Math.cos(p.sway) * 0.005 - 0.006 : 0;
+            p.vx = (p.vx + (Math.sin(p.sway) * 0.002 + gravityX + ax) * step) * damping;
+            p.vy = (p.vy + (gravityY + ay) * step) * damping;
             p.x += p.vx * step;
             p.y += p.vy * step;
 
@@ -215,8 +232,61 @@ const setupHeroSparkles = () => {
         frameId = requestAnimationFrame(animate);
     };
 
+    const onOrientation = (event) => {
+        if (!canInteract() || mouse.matches || !Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return;
+
+        const radians = Math.PI / 180;
+        const beta = event.beta * radians;
+        const gamma = event.gamma * radians;
+        const angle = (window.screen?.orientation?.angle ?? window.orientation ?? 0) * radians;
+        const x = Math.sin(gamma) * Math.cos(beta);
+        const y = Math.sin(beta);
+        const screenX = x * Math.cos(angle) + y * Math.sin(angle);
+        const screenY = -x * Math.sin(angle) + y * Math.cos(angle);
+
+        gravityX = screenX * 0.035;
+        gravityY = 0.002 + screenY * 0.008;
+    };
+
+    const onDeviceMotion = (event) => {
+        if (!canInteract() || mouse.matches || !event.acceleration) return;
+
+        const { x, y, z } = event.acceleration;
+        const strength = Math.hypot(
+            Number.isFinite(x) ? x : 0,
+            Number.isFinite(y) ? y : 0,
+            Number.isFinite(z) ? z : 0
+        );
+        if (strength > 4) {
+            mobileLift = Math.max(mobileLift, Math.min((strength - 4) * 0.22, 2.2));
+        }
+    };
+
+    // センサーの許可は要求しない。許可が必要な端末ではタッチ操作を使う。
+    const updateSensors = (active) => {
+        const shouldListen = active && !mouse.matches && window.isSecureContext === true;
+        if (shouldListen === sensorsActive) return;
+        sensorsActive = shouldListen;
+
+        if (shouldListen) {
+            if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission !== 'function') {
+                window.addEventListener('deviceorientation', onOrientation, { passive: true });
+            }
+            if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission !== 'function') {
+                window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
+            }
+        } else {
+            window.removeEventListener('deviceorientation', onOrientation);
+            window.removeEventListener('devicemotion', onDeviceMotion);
+            gravityX = 0;
+            gravityY = 0.006;
+        }
+    };
+
     const updateLoop = () => {
-        if (visible && !motion.matches && !document.hidden) {
+        const active = canInteract();
+        updateSensors(active);
+        if (active) {
             if (frameId === null) frameId = requestAnimationFrame(animate);
         } else {
             if (frameId !== null) cancelAnimationFrame(frameId);
@@ -224,10 +294,10 @@ const setupHeroSparkles = () => {
             lastFrame = null;
             nextDrawTime = null;
             lastPointer = null;
+            resetMobileInput();
         }
     };
 
-    // カーソルの移動量を力に変換。横・下に動かしても粒子が舞い上がる
     hero.addEventListener('pointermove', (event) => {
         if (!visible || motion.matches || !mouse.matches || event.pointerType !== 'mouse') return;
 
@@ -245,12 +315,42 @@ const setupHeroSparkles = () => {
         lastPointer = { x: event.clientX, y: event.clientY };
     }, { passive: true });
 
+    hero.addEventListener('touchstart', (event) => {
+        if (!canInteract() || event.touches.length !== 1) {
+            lastTouch = null;
+            return;
+        }
+        const touch = event.touches[0];
+        lastTouch = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+        mobileLift = Math.max(mobileLift, 1.8);
+    }, { passive: true });
+
+    hero.addEventListener('touchmove', (event) => {
+        if (!canInteract() || !lastTouch || event.touches.length !== 1) {
+            lastTouch = null;
+            return;
+        }
+        const touch = event.touches[0];
+        if (touch.identifier !== lastTouch.id) return;
+
+        const dx = touch.clientX - lastTouch.x;
+        const dy = touch.clientY - lastTouch.y;
+        mobileImpulseX = clamp(mobileImpulseX + dx * 0.07, -2.5, 2.5);
+        mobileLift = clamp(mobileLift + Math.hypot(dx, dy) * 0.09, 0, 2.8);
+        lastTouch = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+
+    const resetTouch = () => { lastTouch = null; };
+    hero.addEventListener('touchend', resetTouch, { passive: true });
+    hero.addEventListener('touchcancel', resetTouch, { passive: true });
+
     const resetPointer = () => { lastPointer = null; };
     hero.addEventListener('pointerleave', resetPointer);
     hero.addEventListener('pointercancel', resetPointer);
     mouse.addEventListener('change', () => {
         resetPointer();
         nextDrawTime = null;
+        updateLoop();
     });
 
     const resize = () => {
@@ -262,7 +362,6 @@ const setupHeroSparkles = () => {
     window.addEventListener('resize', resize, { passive: true });
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
 
-    // 画面外・別タブでは描画ループを止め、再表示時に再開する
     if ('IntersectionObserver' in window) {
         new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
@@ -289,20 +388,15 @@ const setupHeroSparkles = () => {
 
 setupHeroSparkles();
 
-/////////////
-// ★ 共通：.fade-up を付けた要素が画面内に入ったとき、一度だけ表示する
-/////////////
 const fadeUpTargets = document.querySelectorAll('.fade-up');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// JSやIntersectionObserverが使えない環境では、通常どおり表示する
 if (fadeUpTargets.length && 'IntersectionObserver' in window && !reducedMotion.matches) {
     const revealFadeUp = (target, animate = true) => {
         const wasWaiting = target.classList.contains('is-fade-up-waiting');
         target.classList.remove('is-fade-up-waiting');
         fadeUpObserver.unobserve(target);
 
-        // キーボードでフォーカスした場合は、アニメーションを待たず表示する
         if (!animate || reducedMotion.matches) {
             target.classList.remove('is-fade-up-running');
             return;
@@ -337,7 +431,6 @@ if (fadeUpTargets.length && 'IntersectionObserver' in window && !reducedMotion.m
         fadeUpObserver.observe(target);
     });
 
-    // 端末の「視差効果を減らす」等の設定が変更されたときも非表示のままにしない
     reducedMotion.addEventListener('change', (event) => {
         if (!event.matches) return;
         fadeUpObserver.disconnect();
