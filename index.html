@@ -39,7 +39,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/ress.min.css">
-    <link rel="stylesheet" href="./css/style.min.css?v=keyboard-menu">
+    <link rel="stylesheet" href="./css/style.min.css?v=flow-wrap-20261222">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": "https://travelbaby.github.io/portfolio/#webpage",
+        "url": "https://travelbaby.github.io/portfolio/",
+        "name": "Akane's Portfolio",
+        "inLanguage": ["ja", "en"],
+        "mainEntity": {
+            "@type": "Person",
+            "@id": "https://travelbaby.github.io/portfolio/#person",
+            "name": "栗原 茜",
+            "alternateName": "Akane Kurihara",
+            "jobTitle": "Webコーダー",
+            "description": "WordPressを中心に、Webサイトの新規構築・既存サイトの改修・公開後の保守運用に対応するWebコーダー。",
+            "image": "https://travelbaby.github.io/portfolio/img/about.webp",
+            "url": "https://travelbaby.github.io/portfolio/"
+        }
+    }
+    </script>
 </head>
 
 <body>
@@ -47,6 +67,15 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NDQSP4G8"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <!-- ★ Strengthsの単色アイコンを現在のアクセントカラーへ（画像素材はそのまま） -->
+    <svg class="portfolio-icon-filters" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="portfolio-icon-accent" color-interpolation-filters="sRGB">
+                <feFlood class="portfolio-icon-filters__accent" />
+                <feComposite in2="SourceAlpha" operator="in" />
+            </filter>
+        </defs>
+    </svg>
     <header id="header" class="header">
         <nav class="nav">
             <a class="nav__title" href="#">Akane’s Portfolio</a>
@@ -57,10 +86,11 @@
                     <li class="nav__item"><a href="#profile">Profile</a></li>
                     <li class="nav__item"><a href="#contact">Contact</a></li>
                 </ul>
-                <div class="language-switch language-switch--desktop" aria-label="Language switch">
-                    <button class="language-switch__btn is-active" type="button" data-lang="ja" aria-pressed="true">JA</button>
+                <!-- ★ 言語切り替えの読み上げ対応 -->
+                <div class="language-switch language-switch--desktop" role="group" aria-label="言語切り替え" data-i18n-attr="aria-label:nav.language">
+                    <button class="language-switch__btn is-active" type="button" data-lang="ja" lang="ja" aria-label="JA 日本語" aria-pressed="true">JA</button>
                     <span class="language-switch__separator" aria-hidden="true">/</span>
-                    <button class="language-switch__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                    <button class="language-switch__btn" type="button" data-lang="en" lang="en" aria-label="EN English" aria-pressed="false">EN</button>
                 </div>
             </div>
         </nav>
@@ -79,15 +109,17 @@
             <li class="nav__item"><a href="#profile">Profile</a></li>
             <li class="nav__item"><a href="#contact">Contact</a></li>
         </ul>
-        <div class="language-switch language-switch--mobile" aria-label="Language switch">
-            <button class="language-switch__btn is-active" type="button" data-lang="ja" aria-pressed="true">JA</button>
+        <div class="language-switch language-switch--mobile" role="group" aria-label="言語切り替え" data-i18n-attr="aria-label:nav.language">
+            <button class="language-switch__btn is-active" type="button" data-lang="ja" lang="ja" aria-label="JA 日本語" aria-pressed="true">JA</button>
             <span class="language-switch__separator" aria-hidden="true">/</span>
-            <button class="language-switch__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+            <button class="language-switch__btn" type="button" data-lang="en" lang="en" aria-label="EN English" aria-pressed="false">EN</button>
         </div>
     </nav>
 
     <main id="main" class="main">
         <div class="hero">
+            <!-- ★ ガラスパネル内のキラキラ（装飾専用） -->
+            <canvas class="hero__sparkles" aria-hidden="true"></canvas>
             <h1 class="hero__title">
                 <span class="hero__role" data-i18n="hero.role">WordPress・フロントエンド実装・保守運用</span>
                 Akane Kurihara
@@ -122,7 +154,7 @@
                 </div>
 
                 <div class="p-case-list">
-                    <article class="p-work-card">
+                    <article class="p-work-card fade-up">
                           <header class="p-work-card__header">
                             <div class="p-work-card__meta"><span>CASE 01</span><span class="p-work-card__badge"><span data-i18n="workCard.1">継続依頼</span></span></div>
                             <h4 class="p-work-card__title"><span data-i18n="workCard.2">WordPressオリジナルテーマ・CMS新規構築</span></h4>
@@ -133,10 +165,9 @@
                               <div><dt><span data-i18n="workCard.4">担当・実装内容</span></dt><dd><ul><li><span data-i18n="workCard.5">オリジナルテーマ構築の約9割を担当</span></li><li><span data-i18n="workCard.6">Figmaからレスポンシブ実装</span></li><li><span data-i18n="workCard.7">ACF・カスタム投稿でCMSを構築し、価格・ニュースを動的に表示</span></li></ul></dd></div>
                               <div class="p-work-card__result"><dt><span data-i18n="workCard.8">成果</span></dt><dd><span data-i18n="workCard.9">クライアント自身で価格・ニュースを更新できる仕組みを整えました。</span></dd></div>
                             </dl>
-                            <ul class="p-work-card__tags" aria-label="案件の特徴" data-i18n-attr="aria-label:workCard.tags"><li>WordPress</li><li>ACF</li><li><span data-i18n="workCard.10">カスタム投稿</span></li></ul>
                           </div>
-                        </article>
-                    <article class="p-work-card">
+                    </article>
+                    <article class="p-work-card fade-up">
                           <header class="p-work-card__header">
                             <div class="p-work-card__meta"><span>CASE 02</span><span class="p-work-card__badge"><span data-i18n="workCard.1">継続依頼</span></span></div>
                             <h4 class="p-work-card__title"><span data-i18n="workCard.11">WordPressオリジナルテーマ改修・CMS機能開発</span></h4>
@@ -157,10 +188,9 @@
                               </div>
                               <div class="p-work-card__result"><dt><span data-i18n="workCard.8">成果</span></dt><dd><span data-i18n="workCard.17">共通情報を一括更新し、複数ページの修正漏れを防止。</span></dd></div>
                             </dl>
-                            <ul class="p-work-card__tags" aria-label="案件の特徴" data-i18n-attr="aria-label:workCard.tags"><li>WordPress</li><li>ACF</li><li><span data-i18n="workCard.18">共通情報の一括管理</span></li></ul>
                           </div>
-                        </article>
-                    <article class="p-work-card">
+                    </article>
+                    <article class="p-work-card fade-up">
                           <header class="p-work-card__header">
                             <div class="p-work-card__meta"><span>CASE 03</span><span class="p-work-card__badge"><span data-i18n="workCard.1">継続依頼</span></span></div>
                             <h4 class="p-work-card__title"><span data-i18n="workCard.19">AI生成サイトのWordPress化・記事更新サービス連携</span></h4>
@@ -181,8 +211,8 @@
                               <div class="p-work-card__result"><dt><span data-i18n="workCard.8">成果</span></dt><dd><span data-i18n="workCard.24">記事を更新できる仕組みを整え、面談用ページへの導線を追加。</span></dd></div>
                             </dl>
                           </div>
-                        </article>
-                    <article class="p-work-card">
+                    </article>
+                    <article class="p-work-card fade-up">
                           <header class="p-work-card__header">
                             <div class="p-work-card__meta"><span>CASE 04</span><span class="p-work-card__badge"><span data-i18n="workCard.25">複数案件</span></span></div>
                             <h4 class="p-work-card__title"><span data-i18n="workCard.26">LP制作・既存ページ改修</span></h4>
@@ -190,11 +220,11 @@
                           <div class="p-work-card__body">
                             <p class="p-work-card__subtitle"><span data-i18n="workCard.27">Figmaからのレスポンシブ実装、短納期案件、公開後の修正・計測タグの設定に対応。</span></p>
                           </div>
-                        </article>
+                    </article>
                 </div>
             </section>
 
-            <section class="p-works-group">
+            <section class="p-works-group p-adapt-section">
                 <div class="p-works-group__header">
                     <div>
                         <p class="p-works-group__eyebrow">Adaptability</p>
@@ -204,121 +234,115 @@
                 </div>
 
                 <div class="p-adapt-list">
-                    <article class="p-adapt">
-                        <p class="p-adapt__category">EC SITE｜MAKESHOP</p>
+                    <article class="p-adapt fade-up">
                         <h4 class="p-adapt__title"><span data-i18n="portfolio.50">MakeShopでのECサイト制作</span></h4>
                         <p class="p-adapt__text"><span data-i18n="portfolio.51">制作環境の仕様を確認しながら、TOPページのコーディングとレスポンシブ実装に対応しました。</span></p>
-                        <div class="p-adapt__tags" aria-label="対応内容">
-                            <span class="c-tag">MakeShop</span>
-                            <span class="c-tag"><span data-i18n="portfolio.52">ECサイト</span></span>
-                            <span class="c-tag"><span data-i18n="portfolio.45">レスポンシブ</span></span>
-                        </div>
                     </article>
-                    <article class="p-adapt">
-                        <p class="p-adapt__category"><span data-i18n="portfolio.53">NO-CODE｜制作経験</span></p>
+                    <article class="p-adapt fade-up">
                         <h4 class="p-adapt__title"><span data-i18n="portfolio.54">ノーコードツールでの制作</span></h4>
                         <p class="p-adapt__text"><span data-i18n="portfolio.55">Webflow・ペライチなど、案件に必要なツールをキャッチアップし、依頼内容を形にした経験があります。</span></p>
-                        <div class="p-adapt__tags" aria-label="使用ツール">
-                            <span class="c-tag">Webflow</span>
-                            <span class="c-tag"><span data-i18n="portfolio.56">ペライチ</span></span>
-                            <span class="c-tag"><span data-i18n="portfolio.57">キャッチアップ</span></span>
-                        </div>
                     </article>
-                    <article class="p-adapt">
-                        <p class="p-adapt__category"><span data-i18n="portfolio.58">VARIED REQUESTS｜実務対応</span></p>
+                    <article class="p-adapt fade-up">
                         <h4 class="p-adapt__title"><span data-i18n="portfolio.59">幅広い制作依頼への対応</span></h4>
                         <p class="p-adapt__text"><span data-i18n="portfolio.60">既存サイトのWordPress化、LP・特集ページ、バナー制作など、案件ごとの要件に合わせて対応しました。</span></p>
-                        <div class="p-adapt__tags" aria-label="対応領域">
-                            <span class="c-tag"><span data-i18n="portfolio.61">WordPress化</span></span>
-                            <span class="c-tag">LP</span>
-                            <span class="c-tag"><span data-i18n="portfolio.62">バナー</span></span>
-                        </div>
                     </article>
                 </div>
             </section>
 
-            <div id="strengths" class="p-division-heading">
-                <h2 class="p-division-heading__title">Strengths<span class="p-division-heading__note"><span data-i18n="portfolio.63">仕事を進めるうえでの強み</span></span></h2>
-                <p class="p-division-heading__lead"><span data-i18n="portfolio.64">実装だけでなく、要望の整理や関係者とのすり合わせを行い、制作を円滑に進めることを大切にしています。</span></p>
-            </div>
-
-            <section class="p-works-group">
+            <section id="strengths" class="p-works-group p-strength-section">
+                <div class="p-division-heading p-strength-heading">
+                    <h2 class="p-division-heading__title">Strengths<span class="p-division-heading__note"><span data-i18n="portfolio.63">仕事を進めるうえでの強み</span></span></h2>
+                    <p class="p-division-heading__lead"><span data-i18n="portfolio.64">実装だけでなく、要望の整理や関係者とのすり合わせを行い、制作を円滑に進めることを大切にしています。</span></p>
+                </div>
                 <div class="p-strength-list">
-                    <article class="p-strength">
-                        <div class="p-strength__icon" aria-hidden="true">01</div>
+                    <article class="p-strength fade-up">
+                        <img class="p-strength__icon" src="./img/icon_communication.png" alt="" width="96" height="96" loading="lazy">
                         <h3 class="p-strength__title"><span data-i18n="portfolio.67">クライアント対応</span></h3>
                         <p class="p-strength__text"><span data-i18n="portfolio.68">クライアント対応とWeb制作講師の経験を通して、要望を整理し、相手に合わせて分かりやすく伝えることを心がけています。</span></p>
                     </article>
-                    <article class="p-strength">
-                        <div class="p-strength__icon" aria-hidden="true">02</div>
+                    <article class="p-strength fade-up">
+                        <img class="p-strength__icon" src="./img/icon_window.png" alt="" width="96" height="96" loading="lazy">
                         <h3 class="p-strength__title"><span data-i18n="portfolio.69">要件整理・制作連携</span></h3>
                         <p class="p-strength__text"><span data-i18n="portfolio.70">要望をもとに仕様や実装方針を整理し、関係者と連携して制作を進めます。デザインカンプがない場合も、既存サイトのトーンや使いやすさを考慮し、UI調整から実装まで対応します。</span></p>
                     </article>
-                    <article class="p-strength">
-                        <div class="p-strength__icon" aria-hidden="true">03</div>
+                    <article class="p-strength fade-up">
+                        <img class="p-strength__icon" src="./img/icon_checkbox.png" alt="" width="96" height="96" loading="lazy">
                         <h3 class="p-strength__title"><span data-i18n="portfolio.71">調査・キャッチアップ</span></h3>
                         <p class="p-strength__text"><span data-i18n="portfolio.72">経験のないツールや環境でも、仕様を調べ、必要な実装方法を選びながら形にしてきました。</span></p>
                     </article>
                 </div>
             </section>
 
-            <div id="capabilities" class="p-division-heading">
-                <h2 class="p-division-heading__title">Capabilities &amp; Skills<span class="p-division-heading__note"><span data-i18n="portfolio.73">対応領域・使用技術</span></span></h2>
-                <p class="p-division-heading__lead"><span data-i18n="portfolio.74">対応できる業務と使用している技術・ツールをセットでまとめ、依頼内容に合うかを短時間で確認できる構成です。</span></p>
-            </div>
-
-            <section class="p-works-group">
+            <section id="capabilities" class="p-works-group p-capability-section">
                 <div class="p-capability-list">
-                    <article class="p-capability">
-                        <p class="p-capability__number">01｜WORDPRESS</p>
-                        <h3 class="p-capability__title"><span data-i18n="portfolio.77">WordPress構築・運用</span></h3>
-                        <p class="p-capability__text"><span data-i18n="portfolio.78">新規構築から既存サイトの改修、更新しやすいCMS構築、公開後の保守運用まで対応します。</span></p>
-                        <p class="p-capability__label"><span data-i18n="portfolio.79">対応内容・使用技術</span></p>
-                        <div class="p-case__tags">
-                            <span class="c-tag"><span data-i18n="portfolio.80">オリジナルテーマ</span></span>
-                            <span class="c-tag">ACF</span>
-                            <span class="c-tag"><span data-i18n="portfolio.81">カスタム投稿</span></span>
-                            <span class="c-tag"><span data-i18n="portfolio.82">保守運用</span></span>
-                            <span class="c-tag">YouTube API</span>
+                    <div class="p-capability-primary">
+                        <div class="p-division-heading p-capability-heading">
+                            <h2 class="p-division-heading__title">Capabilities &amp; Skills<span class="p-division-heading__note"><span data-i18n="portfolio.73">対応領域・使用技術</span></span></h2>
                         </div>
-                    </article>
-                    <article class="p-capability">
-                        <p class="p-capability__number">02｜FRONT-END</p>
-                        <h3 class="p-capability__title"><span data-i18n="portfolio.83">フロントエンド実装</span></h3>
-                        <p class="p-capability__text"><span data-i18n="portfolio.84">Figmaなどのデザインから、レスポンシブ対応やJavaScriptを含むWebページを実装します。</span></p>
-                        <p class="p-capability__label"><span data-i18n="portfolio.79">対応内容・使用技術</span></p>
-                        <div class="p-case__tags">
-                            <span class="c-tag">HTML</span>
-                            <span class="c-tag">SCSS</span>
-                            <span class="c-tag">JavaScript</span>
-                            <span class="c-tag"><span data-i18n="portfolio.85">BEM・FLOCSS</span></span>
-                            <span class="c-tag">Gulp</span>
+                        <article class="p-capability fade-up">
+                            <h3 class="p-capability__title"><img class="p-capability__icon" src="./img/icon_wp.webp" alt="" width="400" height="400" loading="lazy"><span data-i18n="portfolio.77">WordPress構築・運用</span></h3>
+                            <p class="p-capability__text"><span data-i18n="portfolio.78">新規構築から既存サイトの改修、更新しやすいCMS構築、公開後の保守運用まで対応します。</span></p>
+                        </article>
+                        <article class="p-capability fade-up">
+                            <h3 class="p-capability__title"><img class="p-capability__icon" src="./img/icon_code.webp" alt="" width="400" height="400" loading="lazy"><span data-i18n="portfolio.83">フロントエンド実装</span></h3>
+                            <p class="p-capability__text"><span data-i18n="portfolio.84">Figmaなどのデザインから、レスポンシブ対応やJavaScriptを含むWebページを実装します。</span></p>
+                        </article>
+                        <article class="p-capability fade-up">
+                            <h3 class="p-capability__title"><img class="p-capability__icon" src="./img/icon_support.webp" alt="" width="400" height="400" loading="lazy"><span data-i18n="portfolio.86">制作・運用サポート</span></h3>
+                            <p class="p-capability__text"><span data-i18n="portfolio.87">クライアント対応や要件整理、関係者との制作連携、ページ追加、公開後の改善にも対応します。</span></p>
+                        </article>
+                        <div class="p-capability-tools">
+                            <h3 class="p-capability-tools__title" data-i18n="portfolio.79">対応内容・使用技術</h3>
+                            <dl class="p-capability-tools__list">
+                                <div class="p-capability-tools__row fade-up">
+                                    <dt>WordPress</dt>
+                                    <dd>
+                                        <ul class="p-capability__skills">
+                                            <li><span data-i18n="portfolio.80">オリジナルテーマ</span></li>
+                                            <li>ACF</li>
+                                            <li><span data-i18n="portfolio.81">カスタム投稿</span></li>
+                                            <li><span data-i18n="portfolio.82">保守運用</span></li>
+                                            <li>YouTube API</li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                                <div class="p-capability-tools__row fade-up">
+                                    <dt>Front-end</dt>
+                                    <dd>
+                                        <ul class="p-capability__skills">
+                                            <li>HTML</li>
+                                            <li>SCSS</li>
+                                            <li>JavaScript</li>
+                                            <li><span data-i18n="portfolio.85">BEM・FLOCSS</span></li>
+                                            <li>Gulp</li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                                <div class="p-capability-tools__row fade-up">
+                                    <dt>Support</dt>
+                                    <dd>
+                                        <ul class="p-capability__skills">
+                                            <li>Figma</li>
+                                            <li>GitHub</li>
+                                            <li><span data-i18n="portfolio.89">GA・GTM</span></li>
+                                            <li><span data-i18n="portfolio.90">Web制作講師</span></li>
+                                            <li><span data-i18n="portfolio.91">コードレビュー</span></li>
+                                        </ul>
+                                    </dd>
+                                </div>
+                            </dl>
                         </div>
-                    </article>
-                    <article class="p-capability">
-                        <p class="p-capability__number">03｜PRODUCTION SUPPORT</p>
-                        <h3 class="p-capability__title"><span data-i18n="portfolio.86">制作・運用サポート</span></h3>
-                        <p class="p-capability__text"><span data-i18n="portfolio.87">クライアント対応や要件整理、関係者との制作連携、ページ追加、公開後の改善にも対応します。</span></p>
-                        <p class="p-capability__label"><span data-i18n="portfolio.88">対応内容・使用ツール</span></p>
-                        <div class="p-case__tags">
-                            <span class="c-tag">Figma</span>
-                            <span class="c-tag">GitHub</span>
-                            <span class="c-tag"><span data-i18n="portfolio.89">GA・GTM</span></span>
-                            <span class="c-tag"><span data-i18n="portfolio.90">Web制作講師</span></span>
-                            <span class="c-tag"><span data-i18n="portfolio.91">コードレビュー</span></span>
-                        </div>
-                    </article>
+                    </div>
                 </div>
             </section>
             </div>
         </section>
-
         <section class="flow section" id="flow">
             <div class="section__inner">
                 <h2 class="title" data-i18n="flow.title">Flow<br>
                     <span class="title__note">ご依頼の流れ</span>
                 </h2>
-                <div class="flow__steps">
+                <div class="flow__steps fade-up">
                     <div class="flow-step">
                         <div class="flow-step__num">01</div>
                         <div class="flow-step__card">
@@ -354,10 +378,11 @@
         <section class="pf section" id="profile">
             <div class="section__inner">
                 <h2 class="title">Profile<br>
+                    <span class="title__note" data-i18n="profile.heading">プロフィール</span>
                 </h2>
-                <div class="pf__card">
+                <div class="pf__card fade-up">
                     <div class="pf__image">
-                        <img src="img/about.webp" width="400" height="400" alt="プロフィール写真" loading="lazy" data-i18n-attr="alt:profile.imageAlt">
+                        <img src="img/about.webp" width="400" height="400" alt="栗原茜のプロフィール写真" loading="lazy" data-i18n-attr="alt:profile.imageAlt">
                     </div>
                     <div class="pf__body">
                         <h3 class="pf__title" data-i18n="profile.title">Webコーダーとして、<br class="sp-only">LP制作・WordPress実装を中心に<br class="sp-only">活動しています。</h3>
@@ -370,6 +395,29 @@
                         <a class="btn btn--primary" href="#contact" data-i18n="profile.cta">まずは無料相談</a>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="personal-projects" class="p-personal-projects section">
+            <div class="section__inner">
+                <h2 class="title">Personal Projects<br><span class="title__note" data-i18n="personal.heading">個人開発</span></h2>
+                <!-- ★ fade-up を付けると、スクロール時に下からふわっと表示 -->
+                <article class="p-personal-project fade-up">
+                    <div class="p-personal-project__image">
+                        <img src="./img/pet-medication-ogp.png" alt="" width="1200" height="630" loading="lazy">
+                    </div>
+                    <div class="p-personal-project__body">
+                        <h3 class="p-personal-project__title" data-i18n="personal.title">ペットの投薬管理表ジェネレーター</h3>
+                        <p class="p-personal-project__tech">HTML / CSS / JavaScript</p>
+                        <p data-i18n="personal.description">家族やペットシッターへの引き継ぎをサポートし、投薬忘れや二重投薬を防ぐために開発した無料のWebツールです。</p>
+                        <ul class="p-personal-project__features">
+                            <li data-i18n="personal.feature1">入力した薬の情報・期間からチェックシートを自動生成</li>
+                            <li data-i18n="personal.feature2">印刷・PDF保存に対応</li>
+                            <li data-i18n="personal.feature3">共有リンクからシートの内容を復元（写真を除く）</li>
+                        </ul>
+                        <a class="p-personal-project__link" href="https://travelbaby.github.io/pet-medication-sheet/" target="_blank" rel="noopener noreferrer"><span data-i18n="personal.link">Webツールを使ってみる</span><span class="p-personal-project__arrow" aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -389,7 +437,7 @@
     </main>
 
     <footer class="footer">
-        <a class="page-top" href="#" aria-label="ページ上部へ戻る">
+        <a class="page-top" href="#" aria-label="ページ上部へ戻る" data-i18n-attr="aria-label:common.toTopAlt">
             <span class="page-top__arrow" aria-hidden="true"></span>
             <span class="page-top__text">TOP</span>
         </a>
@@ -398,7 +446,7 @@
         </p>
     </footer>
     <script type="text/javascript" src="./js/i18n.js" defer></script>
-    <script type="text/javascript" src="./js/script.js" defer></script>
+    <script type="text/javascript" src="./js/script.js?v=hero-sparkles-optimized-20261222" defer></script>
 </body>
 
 </html>
